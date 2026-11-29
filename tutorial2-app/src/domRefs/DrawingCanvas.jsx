@@ -1,9 +1,8 @@
-// DrawingCanvas.jsx
 import { useRef, useState } from "react";
 
 function DrawingCanvas() {
   const canvasRef = useRef(null);
-  const isDrawing = useRef(false); // a ref, because it doesn't need to show on screen
+  const isDrawing = useRef(false);
   const [color, setColor] = useState("#1976d2");
 
   function getPosition(e) {
@@ -42,7 +41,7 @@ function DrawingCanvas() {
   function downloadImage() {
     const link = document.createElement("a");
     link.download = "my-drawing.png";
-    link.href = canvasRef.current.toDataURL(); // the canvas as an image
+    link.href = canvasRef.current.toDataURL();
     link.click();
   }
 

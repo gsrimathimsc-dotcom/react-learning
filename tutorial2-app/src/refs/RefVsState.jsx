@@ -1,4 +1,3 @@
-// RefVsState.jsx
 import { useRef, useState } from "react";
 
 function RefVsState() {
@@ -6,11 +5,11 @@ function RefVsState() {
   const refCount = useRef(0);
 
   function addState() {
-    setStateCount((prev) => prev + 1); // re-renders → the screen updates
+    setStateCount((prev) => prev + 1);
   }
 
   function addRef() {
-    refCount.current = refCount.current + 1; // NO re-render → the screen doesn't update
+    refCount.current = refCount.current + 1;
     console.log("ref value is now:", refCount.current);
   }
 

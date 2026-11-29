@@ -1,7 +1,5 @@
-// SubmitButton.jsx
 import { useFormStatus } from "react-dom";
 
-// useFormStatus reads the status of the PARENT <form>, with no props needed
 function SubmitButton({ label, pendingLabel }) {
   const { pending } = useFormStatus();
 

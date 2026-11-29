@@ -1,4 +1,3 @@
-// MeasureBox.jsx
 import { useRef, useState } from "react";
 
 function MeasureBox() {
@@ -7,7 +6,7 @@ function MeasureBox() {
   const [text, setText] = useState("Teddy Bear");
 
   function measure() {
-    const rect = boxRef.current.getBoundingClientRect(); // the real size on screen
+    const rect = boxRef.current.getBoundingClientRect();
     setSize({
       width: Math.round(rect.width),
       height: Math.round(rect.height),

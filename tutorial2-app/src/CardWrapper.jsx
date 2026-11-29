@@ -1,7 +1,3 @@
-// CardWrapper.jsx
-// A reusable box: whatever you put between <CardWrapper> ... </CardWrapper>
-// arrives here as "children".
-
 function CardWrapper({ title, footer, children, style, ...rest }) {
   const cardStyle = {
     border: "1px solid #ccc",
@@ -13,14 +9,11 @@ function CardWrapper({ title, footer, children, style, ...rest }) {
   };
 
   return (
-    // The parent's style is merged with the default style.
-    // Any extra props (id, className, onClick...) are forwarded with {...rest}.
     <div style={{ ...cardStyle, ...style }} {...rest}>
       <h2 style={{ marginTop: 0, color: "#1976d2" }}>{title}</h2>
 
       <div>{children}</div>
 
-      {/* footer is optional. It's shown only if one is passed */}
       {footer && (
         <div style={{ borderTop: "1px solid #eee", marginTop: "10px", paddingTop: "8px" }}>
           {footer}

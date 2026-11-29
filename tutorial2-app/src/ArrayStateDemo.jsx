@@ -1,4 +1,3 @@
-// ArrayStateDemo.jsx
 import { useState } from "react";
 
 const initialToys = [
@@ -8,11 +7,9 @@ const initialToys = [
 ];
 
 function ArrayStateDemo() {
-  // ---------- Simple array (strings) ----------
   const [colors, setColors] = useState(["Red", "Blue"]);
   const [colorInput, setColorInput] = useState("");
 
-  // ---------- Array of objects ----------
   const [toys, setToys] = useState(initialToys);
   const [nextId, setNextId] = useState(4);
   const [newName, setNewName] = useState("");
@@ -21,10 +18,9 @@ function ArrayStateDemo() {
 
   const box = { border: "1px solid #ccc", padding: "10px", margin: "10px 0" };
 
-  // ===== SIMPLE ARRAY =====
   function addColor() {
     if (colorInput.trim() === "") return;
-    setColors((prev) => [...prev, colorInput]); // add at the end
+    setColors((prev) => [...prev, colorInput]);
     setColorInput("");
   }
 
@@ -32,9 +28,6 @@ function ArrayStateDemo() {
     setColors((prev) => prev.filter((_, index) => index !== indexToRemove));
   }
 
-  // ===== ARRAY OF OBJECTS =====
-
-  // 1. ADD at the end
   function addToy() {
     if (newName.trim() === "" || newPrice === "") return;
     const toy = {
@@ -49,7 +42,6 @@ function ArrayStateDemo() {
     setNewPrice("");
   }
 
-  // 2. ADD at the start
   function addToStart() {
     const toy = {
       id: nextId,
@@ -61,12 +53,10 @@ function ArrayStateDemo() {
     setNextId((prev) => prev + 1);
   }
 
-  // 3. REMOVE by id
   function removeToy(id) {
     setToys((prev) => prev.filter((toy) => toy.id !== id));
   }
 
-  // 4. UPDATE one item (change one property)
   function toggleStock(id) {
     setToys((prev) =>
       prev.map((toy) =>
@@ -75,12 +65,10 @@ function ArrayStateDemo() {
     );
   }
 
-  // 5. UPDATE all items
   function increaseAllPrices() {
     setToys((prev) => prev.map((toy) => ({ ...toy, price: toy.price + 100 })));
   }
 
-  // 6. INSERT at a position (after the first item)
   function insertAtSecond() {
     const toy = {
       id: nextId,
@@ -92,17 +80,14 @@ function ArrayStateDemo() {
     setNextId((prev) => prev + 1);
   }
 
-  // 7. SORT (on a copy)
   function sortByPrice() {
     setToys((prev) => [...prev].sort((a, b) => a.price - b.price));
   }
 
-  // 8. REVERSE (on a copy)
   function reverseList() {
     setToys((prev) => [...prev].reverse());
   }
 
-  // 9. CLEAR and RESET
   function clearAll() {
     setToys([]);
   }
@@ -112,7 +97,6 @@ function ArrayStateDemo() {
     setNextId(4);
   }
 
-  // 10. FILTER for display only (the state is NOT changed)
   const visibleToys = showInStockOnly
     ? toys.filter((toy) => toy.inStock)
     : toys;
@@ -120,7 +104,6 @@ function ArrayStateDemo() {
 
   return (
     <div>
-      {/* ---------- SIMPLE ARRAY ---------- */}
       <div style={box}>
         <h3>A. Simple Array (strings)</h3>
         <input
@@ -139,7 +122,6 @@ function ArrayStateDemo() {
         </ul>
       </div>
 
-      {/* ---------- ARRAY OF OBJECTS ---------- */}
       <div style={box}>
         <h3>B. Array of Objects (Toy List)</h3>
         <input

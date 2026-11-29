@@ -1,6 +1,5 @@
-// CartSummary.jsx
-import { useCart } from "../context/CartContext";
-import { useTheme } from "../context/ThemeContext";
+import { useCart } from "../context/useCart";
+import { useTheme } from "../context/useTheme";
 
 function CartSummary() {
   const { cart, addToCart, decreaseQty, clearCart, cartTotal } = useCart();

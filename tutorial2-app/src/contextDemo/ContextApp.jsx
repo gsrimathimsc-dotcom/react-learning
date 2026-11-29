@@ -1,5 +1,5 @@
-// ContextApp.jsx
-import { ThemeProvider, useTheme } from "../context/ThemeContext";
+import { ThemeProvider } from "../context/ThemeContext";
+import { useTheme } from "../context/useTheme";
 import { AuthProvider } from "../context/AuthContext";
 import { CartProvider } from "../context/CartContext";
 import Navbar from "./Navbar";
@@ -7,7 +7,6 @@ import LoginBox from "./LoginBox";
 import ProductList from "./ProductList";
 import CartSummary from "./CartSummary";
 
-// Page: notice there are NO props for theme, user or cart
 function StorePage() {
   const { colors } = useTheme();
 

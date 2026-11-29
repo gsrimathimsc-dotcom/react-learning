@@ -1,7 +1,5 @@
-// DrillingProblem.jsx
 import { useState } from "react";
 
-// ===================== LEVEL 5: the ONLY components that use the data =====================
 function UserMenu({ user, cartCount, onLogout }) {
   return (
     <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
@@ -30,8 +28,6 @@ function ProductCard({ product, theme, onAddToCart }) {
   );
 }
 
-// ===================== LEVEL 4 =====================
-// ❌ Navbar does NOT use user, cartCount or onLogout. It only passes them on.
 function Navbar({ user, cartCount, onLogout }) {
   return (
     <nav
@@ -49,7 +45,6 @@ function Navbar({ user, cartCount, onLogout }) {
   );
 }
 
-// ❌ ProductGrid does NOT use theme or onAddToCart. It only passes them on.
 function ProductGrid({ products, theme, onAddToCart }) {
   return (
     <div
@@ -72,8 +67,6 @@ function ProductGrid({ products, theme, onAddToCart }) {
   );
 }
 
-// ===================== LEVEL 3 =====================
-// ❌ Header does NOT use these props
 function Header({ user, cartCount, onLogout }) {
   return (
     <header>
@@ -82,7 +75,6 @@ function Header({ user, cartCount, onLogout }) {
   );
 }
 
-// ❌ MainContent does NOT use theme or onAddToCart
 function MainContent({ products, theme, onAddToCart }) {
   return (
     <main>
@@ -96,8 +88,6 @@ function MainContent({ products, theme, onAddToCart }) {
   );
 }
 
-// ===================== LEVEL 2 =====================
-// ❌ Layout receives SIX props and uses only ONE (theme for the background)
 function Layout({ user, cartCount, onLogout, products, theme, onAddToCart }) {
   return (
     <div
@@ -116,7 +106,6 @@ function Layout({ user, cartCount, onLogout, products, theme, onAddToCart }) {
   );
 }
 
-// ===================== LEVEL 1: owns the data =====================
 function DrillingProblem() {
   const [user, setUser] = useState({ name: "Srimathi" });
   const [theme, setTheme] = useState("light");
@@ -145,7 +134,6 @@ function DrillingProblem() {
         Toggle Theme ({theme})
       </button>
 
-      {/* Six props passed down through 3–4 levels */}
       <Layout
         user={user}
         cartCount={cart.length}

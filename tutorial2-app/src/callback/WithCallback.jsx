@@ -1,4 +1,3 @@
-// WithCallback.jsx
 import { useState, useCallback } from "react";
 import ToyButton from "./ToyButton";
 import { useRenderCount } from "./useRenderCount";
@@ -8,10 +7,9 @@ function WithCallback() {
   const [toys, setToys] = useState(["Teddy Bear"]);
   const parentRenderRef = useRenderCount();
 
-  // ✅ The SAME function every render
   const handleAddToy = useCallback(() => {
     setToys((prev) => [...prev, "Toy " + (prev.length + 1)]);
-  }, []); // empty, because the updater form (prev) means we don't need "toys" here
+  }, []);
 
   const handleClear = useCallback(() => {
     setToys([]);

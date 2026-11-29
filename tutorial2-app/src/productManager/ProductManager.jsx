@@ -1,4 +1,3 @@
-// ProductManager.jsx
 import { useReducer, useEffect } from "react";
 import { ACTIONS } from "./productTypes";
 import {
@@ -35,7 +34,6 @@ const sampleProducts = [
   { id: 5, name: "Toy Train", price: 999, category: "Vehicles", inStock: true },
 ];
 
-// Pretend API call: success, or an error if shouldFail is true
 function loadProducts(dispatch, shouldFail = false) {
   dispatch({ type: ACTIONS.FETCH_START });
   return setTimeout(() => {
@@ -57,7 +55,6 @@ const box = {
   margin: "10px 0",
 };
 
-// ================= CHILD 1: Form (add / edit) =================
 function ProductForm({ form, editingId, dispatch }) {
   function handleChange(e) {
     const { name, value, type, checked } = e.target;
@@ -70,7 +67,6 @@ function ProductForm({ form, editingId, dispatch }) {
   function handleSubmit(e) {
     e.preventDefault();
 
-    // Validation happens in the component, before dispatching
     if (form.name.trim() === "" || Number(form.price) <= 0) {
       dispatch({
         type: ACTIONS.SET_MESSAGE,
@@ -89,7 +85,6 @@ function ProductForm({ form, editingId, dispatch }) {
     if (editingId) {
       dispatch({ type: ACTIONS.UPDATE_PRODUCT, payload: product });
     } else {
-      // The id is created HERE, not in the reducer, so the reducer stays pure
       dispatch({
         type: ACTIONS.ADD_PRODUCT,
         payload: { ...product, id: Date.now() },
@@ -146,7 +141,6 @@ function ProductForm({ form, editingId, dispatch }) {
   );
 }
 
-// ================= CHILD 2: Toolbar (search / filter / sort / undo) =================
 function Toolbar({ searchText, filterCategory, sortBy, canUndo, dispatch }) {
   return (
     <div style={box}>
@@ -193,7 +187,6 @@ function Toolbar({ searchText, filterCategory, sortBy, canUndo, dispatch }) {
   );
 }
 
-// ================= CHILD 3: Table =================
 function ProductTable({ products, editingId, dispatch }) {
   if (products.length === 0) {
     return <p style={{ color: "gray" }}>No products match.</p>;
@@ -254,7 +247,6 @@ function ProductTable({ products, editingId, dispatch }) {
   );
 }
 
-// ================= CHILD 4: Stats =================
 function Stats({ products }) {
   const inStock = products.filter((p) => p.inStock).length;
   const totalValue = products.reduce((sum, p) => sum + p.price, 0);
@@ -266,17 +258,14 @@ function Stats({ products }) {
   );
 }
 
-// ================= PARENT =================
 function ProductManager() {
   const [state, dispatch] = useReducer(productReducer, initialState);
 
-  // Load the products once, when the component first appears
   useEffect(() => {
     const timer = loadProducts(dispatch);
     return () => clearTimeout(timer);
   }, []);
 
-  // Clear the message automatically after 2.5 seconds
   useEffect(() => {
     if (!state.message) return;
     const timer = setTimeout(

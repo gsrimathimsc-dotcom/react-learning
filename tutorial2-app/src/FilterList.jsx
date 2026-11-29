@@ -1,7 +1,3 @@
-// FilterList.jsx
-// .filter() keeps only the items that match a condition,
-// .map() displays them, and an empty list gets a friendly message.
-
 function FilterList() {
   const students = [
     { id: 1, name: "Srimathi", marks: 92 },
@@ -11,12 +7,10 @@ function FilterList() {
     { id: 5, name: "Anitha", marks: 85 }
   ];
 
-  // Logic goes BEFORE return
   const passed = students.filter((s) => s.marks >= 50);
   const failed = students.filter((s) => s.marks < 50);
-  const distinction = students.filter((s) => s.marks >= 95);   // nobody matches
+  const distinction = students.filter((s) => s.marks >= 95);
 
-  // Sort a COPY with [...], so the original array isn't changed
   const ranked = [...students].sort((a, b) => b.marks - a.marks);
 
   return (
@@ -43,7 +37,6 @@ function FilterList() {
       </ol>
 
       <h3>⭐ Distinction (95+)</h3>
-      {/* Empty list: show a message instead of nothing */}
       {distinction.length === 0 ? (
         <p style={{ color: "gray" }}>No students scored 95 or above.</p>
       ) : (

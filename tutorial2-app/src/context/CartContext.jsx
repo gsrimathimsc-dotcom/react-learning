@@ -1,7 +1,5 @@
-// CartContext.jsx
-import { createContext, useContext, useReducer } from "react";
-
-const CartContext = createContext(null);
+import { useReducer } from "react";
+import { CartContext } from "./useCart";
 
 function cartReducer(state, action) {
   switch (action.type) {
@@ -30,12 +28,10 @@ function cartReducer(state, action) {
 export function CartProvider({ children }) {
   const [cart, dispatch] = useReducer(cartReducer, []);
 
-  // Easy-to-use functions for the components
   const addToCart = (product) => dispatch({ type: "ADD", payload: product });
   const decreaseQty = (id) => dispatch({ type: "DECREASE", payload: id });
   const clearCart = () => dispatch({ type: "CLEAR" });
 
-  // Derived values
   const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
   const cartTotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
@@ -46,12 +42,4 @@ export function CartProvider({ children }) {
       {children}
     </CartContext.Provider>
   );
-}
-
-export function useCart() {
-  const context = useContext(CartContext);
-  if (!context) {
-    throw new Error("useCart must be used inside <CartProvider>");
-  }
-  return context;
 }

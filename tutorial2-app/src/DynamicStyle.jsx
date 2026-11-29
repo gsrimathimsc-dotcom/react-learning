@@ -1,15 +1,13 @@
-// DynamicStyle.jsx
 import "./DynamicStyle.css";
 
 function ToyCard({ title, price, inStock, featured, rating }) {
-  // Build the className list from the props
   const cardClass = [
     "toy-card",
-    inStock ? "in-stock" : "out-of-stock", // ternary
-    featured && "featured", // && (adds the class only if true)
+    inStock ? "in-stock" : "out-of-stock",
+    featured && "featured",
   ]
-    .filter(Boolean) // removes false values
-    .join(" "); // → "toy-card in-stock featured"
+    .filter(Boolean)
+    .join(" ");
 
   return (
     <div className={cardClass}>
@@ -19,13 +17,12 @@ function ToyCard({ title, price, inStock, featured, rating }) {
       </h3>
       <p>₹{price}</p>
 
-      {/* Dynamic inline style: the bar width comes from a prop */}
       <div
         style={{ backgroundColor: "#eee", height: "8px", borderRadius: "4px" }}
       >
         <div
           style={{
-            width: `${rating * 20}%`, // rating 4 → 80%
+            width: `${rating * 20}%`,
             height: "100%",
             borderRadius: "4px",
             backgroundColor: rating >= 4 ? "green" : "orange",

@@ -1,14 +1,13 @@
-// wishlistReducer.js
 const STORAGE_KEY = "toyWishlist";
 
-// init function: reads localStorage ONLY on the first render
+
 export function loadWishlist(defaultItems) {
   console.log("📂 Reading wishlist from localStorage (runs once)");
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     return saved ? JSON.parse(saved) : { items: defaultItems };
   } catch {
-    return { items: defaultItems }; // if the saved data is broken, use the defaults
+    return { items: defaultItems }; 
   }
 }
 
@@ -16,7 +15,7 @@ export function saveWishlist(state) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // storage may be full or blocked, so just ignore it
+    
   }
 }
 

@@ -1,14 +1,12 @@
-// WithoutCallback.jsx
 import { useState } from "react";
 import ToyButton from "./ToyButton";
 import { useRenderCount } from "./useRenderCount";
 
 function WithoutCallback() {
-  const [count, setCount] = useState(0);          // unrelated state
+  const [count, setCount] = useState(0);
   const [toys, setToys] = useState(["Teddy Bear"]);
   const parentRenderRef = useRenderCount();
 
-  // ❌ NEW functions on every render
   function handleAddToy() {
     setToys((prev) => [...prev, "Toy " + (prev.length + 1)]);
   }

@@ -1,6 +1,3 @@
-// IfStatementDemo.jsx
-// if statements can't go inside JSX, so they go BEFORE return.
-
 function IfStatementDemo({ isLoggedIn, name }) {
   if (isLoggedIn) {
     return (

@@ -1,4 +1,3 @@
-// KeyAntipatternDemo.jsx
 import { useState } from "react";
 
 function KeyAntipatternDemo() {
@@ -27,7 +26,6 @@ function KeyAntipatternDemo() {
       </button>
 
       <div style={{ display: "flex", gap: "20px" }}>
-        {/* ❌ WRONG: index as key */}
         <div style={{ ...boxStyle, borderColor: "red" }}>
           <h3 style={{ color: "red" }}>❌ key = index</h3>
           {toys.map((toy, index) => (
@@ -37,7 +35,6 @@ function KeyAntipatternDemo() {
           ))}
         </div>
 
-        {/* ✅ CORRECT: id as key */}
         <div style={{ ...boxStyle, borderColor: "green" }}>
           <h3 style={{ color: "green" }}>✅ key = id</h3>
           {toys.map((toy) => (

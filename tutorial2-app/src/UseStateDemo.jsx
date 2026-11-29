@@ -1,27 +1,20 @@
-// UseStateDemo.jsx
 import { useState } from "react";
 
 function UseStateDemo() {
-  // 1. Number
   const [count, setCount] = useState(0);
 
-  // 2. Boolean (true / false)
   const [isLiked, setIsLiked] = useState(false);
 
-  // 3. String (text input)
   const [name, setName] = useState("");
 
-  // 4. Array
   const [toys, setToys] = useState(["Teddy Bear", "RC Car"]);
 
-  // 5. Object
   const [user, setUser] = useState({ name: "Srimathi", city: "Chennai" });
 
   const box = { border: "1px solid #ccc", padding: "10px", margin: "10px 0" };
 
   return (
     <div>
-      {/* 1. Number: counter */}
       <div style={box}>
         <h3>1. Counter (number)</h3>
         <p>Count: {count}</p>
@@ -30,7 +23,6 @@ function UseStateDemo() {
         <button onClick={() => setCount(0)}>Reset</button>
       </div>
 
-      {/* 2. Boolean: toggle */}
       <div style={box}>
         <h3>2. Like Button (boolean)</h3>
         <button onClick={() => setIsLiked(!isLiked)}>
@@ -38,7 +30,6 @@ function UseStateDemo() {
         </button>
       </div>
 
-      {/* 3. String: input */}
       <div style={box}>
         <h3>3. Text Input (string)</h3>
         <input
@@ -49,7 +40,6 @@ function UseStateDemo() {
         <p>Hello, {name || "Guest"}!</p>
       </div>
 
-      {/* 4. Array: add an item */}
       <div style={box}>
         <h3>4. Toy List (array)</h3>
         <button onClick={() => setToys([...toys, "New Toy " + (toys.length + 1)])}>
@@ -62,7 +52,6 @@ function UseStateDemo() {
         </ul>
       </div>
 
-      {/* 5. Object: update one property */}
       <div style={box}>
         <h3>5. User (object)</h3>
         <p>{user.name} lives in {user.city}</p>

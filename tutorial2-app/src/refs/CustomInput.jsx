@@ -1,7 +1,5 @@
-// CustomInput.jsx
 import { useRef } from "react";
 
-// React 19: a child can receive "ref" as a normal prop
 function SearchInput({ ref, placeholder }) {
   return (
     <input

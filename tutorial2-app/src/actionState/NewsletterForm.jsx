@@ -1,18 +1,14 @@
-// NewsletterForm.jsx
 import { useActionState } from "react";
 import { subscribeEmail } from "./fakeApi";
 import SubmitButton from "./SubmitButton";
 
-// The action: receives (previousState, formData) and returns the new state
 async function subscribeAction(previousState, formData) {
   const email = formData.get("email");
 
-  // Validation
   if (!email || !email.includes("@")) {
     return { success: false, message: "⚠ Please enter a valid email" };
   }
 
-  // "Server" call
   try {
     await subscribeEmail(email);
     return {
@@ -34,7 +30,6 @@ function NewsletterForm() {
     <div
       style={{ border: "1px solid #ccc", padding: "10px", margin: "10px 0" }}
     >
-      {/* No onSubmit and no preventDefault, just action={formAction} */}
       <form action={formAction}>
         <input
           name="email"

@@ -1,8 +1,6 @@
-// ToyButton.jsx
 import { memo } from "react";
 import { useRenderCount } from "./useRenderCount";
 
-// memo() = "re-render only if my props change"
 const ToyButton = memo(function ToyButton({ label, onClick, color }) {
   const renderRef = useRenderCount();
 

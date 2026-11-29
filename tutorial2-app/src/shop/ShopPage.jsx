@@ -1,4 +1,3 @@
-// ShopPage.jsx
 import { useState } from "react";
 import SearchBar from "./SearchBar";
 import ProductList from "./ProductList";
@@ -13,21 +12,17 @@ const allProducts = [
 ];
 
 function ShopPage() {
-  // ===== SHARED STATE: lives here, in the common parent =====
   const [searchText, setSearchText] = useState("");
   const [cart, setCart] = useState([]);
 
-  // ===== Handlers: passed down to the children =====
   function handleAddToCart(product) {
     setCart((prev) => {
       const exists = prev.find((item) => item.id === product.id);
       if (exists) {
-        // already in the cart → increase qty
         return prev.map((item) =>
           item.id === product.id ? { ...item, qty: item.qty + 1 } : item,
         );
       }
-      // new item → add with qty 1
       return [...prev, { ...product, qty: 1 }];
     });
   }
@@ -44,7 +39,6 @@ function ShopPage() {
     setCart([]);
   }
 
-  // Derived data: calculated from the state, not stored separately
   const filteredProducts = allProducts.filter((p) =>
     p.name.toLowerCase().includes(searchText.toLowerCase()),
   );
@@ -52,7 +46,6 @@ function ShopPage() {
 
   return (
     <div>
-      {/* The header also uses the shared cart */}
       <div
         style={{
           display: "flex",

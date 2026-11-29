@@ -1,9 +1,6 @@
-// cartReducer.js
-// A pure function: same input → same output. No API calls, no changing the old state.
-
 export const initialCartState = {
   items: [],
-  coupon: null, // "TOY10" or null
+  coupon: null,
 };
 
 export function cartReducer(state, action) {
@@ -49,6 +46,6 @@ export function cartReducer(state, action) {
       return initialCartState;
 
     default:
-      throw new Error("Unknown action: " + action.type); // catches typos
+      throw new Error("Unknown action: " + action.type);
   }
 }

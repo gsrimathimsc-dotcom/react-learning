@@ -1,4 +1,3 @@
-// CallbackWithEffect.jsx
 import { useState, useCallback, useEffect, useRef } from "react";
 
 const allProducts = [
@@ -12,22 +11,25 @@ const allProducts = [
 function CallbackWithEffect() {
   const [category, setCategory] = useState("Soft Toys");
   const [results, setResults] = useState([]);
-  const [likes, setLikes] = useState(0); // unrelated state
+  const [likes, setLikes] = useState(0);
   const effectRunsRef = useRef(0);
   const effectLabelRef = useRef(null);
 
-  // The function changes ONLY when the category changes
   const fetchProducts = useCallback(() => {
-    // Pretend this is an API call: GET /api/products?category=...
     return allProducts.filter((p) => p.category === category);
-  }, [category]); // ✅ "category" is used inside, so it must be listed
+  }, [category]);
 
-  // The effect runs only when fetchProducts changes (that is, when the category changes)
   useEffect(() => {
-    setResults(fetchProducts());
+    let ignore = false;
+    Promise.resolve(fetchProducts()).then((data) => {
+      if (!ignore) setResults(data);
+    });
     effectRunsRef.current += 1;
     if (effectLabelRef.current)
       effectLabelRef.current.textContent = effectRunsRef.current;
+    return () => {
+      ignore = true;
+    };
   }, [fetchProducts]);
 
   return (

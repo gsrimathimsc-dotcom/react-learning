@@ -1,4 +1,3 @@
-// ScrollToProduct.jsx
 import { useRef } from "react";
 
 const products = [
@@ -9,7 +8,6 @@ const products = [
 ];
 
 function ScrollToProduct() {
-  // ONE ref that holds many elements (a Map of id → element)
   const itemsRef = useRef(new Map());
 
   function scrollTo(id) {
@@ -44,7 +42,6 @@ function ScrollToProduct() {
         {products.map((p) => (
           <div
             key={p.id}
-            // ref callback: saves each element in the Map
             ref={(element) => {
               if (element) itemsRef.current.set(p.id, element);
               else itemsRef.current.delete(p.id);

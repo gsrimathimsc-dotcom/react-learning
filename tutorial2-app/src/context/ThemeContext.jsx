@@ -1,10 +1,6 @@
-// ThemeContext.jsx
-import { createContext, useContext, useState } from "react";
+import { useState } from "react";
+import { ThemeContext } from "./useTheme";
 
-// Step 1: create the context
-const ThemeContext = createContext(null);
-
-// Step 2: the Provider component holds the state and shares it
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState("light");
 
@@ -22,13 +18,4 @@ export function ThemeProvider({ children }) {
       {children}
     </ThemeContext.Provider>
   );
-}
-
-// Step 3: a custom hook makes it easy (and safe) to use
-export function useTheme() {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error("useTheme must be used inside <ThemeProvider>");
-  }
-  return context;
 }

@@ -1,15 +1,12 @@
 import { useState } from "react";
 
-// 1. Component as an arrow function
 const ArrowDemo = () => {
   const [message, setMessage] = useState("");
 
-  // 2. Event handler as an arrow function
   const showMessage = () => {
     setMessage("Arrow function called!");
   };
 
-  // 3. Short arrow function (one line, returns automatically)
   const add = (a, b) => a + b;
 
   const fruits = ["Apple", "Banana", "Mango"];

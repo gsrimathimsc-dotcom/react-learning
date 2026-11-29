@@ -1,4 +1,3 @@
-// SnapshotDemo.jsx
 import { useState } from "react";
 
 function SnapshotDemo() {
@@ -8,27 +7,23 @@ function SnapshotDemo() {
 
   const box = { border: "1px solid #ccc", padding: "10px", margin: "10px 0" };
 
-  // 1. The value doesn't change inside the same render
   function sameRender() {
     setCount(count + 1);
     setMessages([...messages, `Inside the handler, count = ${count} (old snapshot)`]);
   }
 
-  // 2. Three updates with the same snapshot
   function threeUpdates() {
     setCount(count + 1);
     setCount(count + 1);
     setCount(count + 1);
   }
 
-  // 3. Updater function → reads the latest value
   function threeUpdatesFixed() {
     setCount((prev) => prev + 1);
     setCount((prev) => prev + 1);
     setCount((prev) => prev + 1);
   }
 
-  // 4. Delayed code keeps the old snapshot
   function delayedAlert() {
     setCount(count + 5);
     setTimeout(() => {
@@ -36,7 +31,6 @@ function SnapshotDemo() {
     }, 3000);
   }
 
-  // 5. Send to whoever was selected at click time
   function sendGift() {
     setTimeout(() => {
       alert(`🎁 Gift sent to ${recipient}`);

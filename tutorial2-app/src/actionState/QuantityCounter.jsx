@@ -1,14 +1,12 @@
-// QuantityCounter.jsx
 import { useActionState } from "react";
 import { wait } from "./fakeApi";
 
-// previousState is the current quantity. The return value becomes the new quantity.
 async function updateQuantity(previousState, formData) {
-  const change = formData.get("change"); // which button was clicked
-  await wait(700); // pretend to update the cart on the server
+  const change = formData.get("change");
+  await wait(700);
 
   if (change === "add") {
-    return previousState < 5 ? previousState + 1 : previousState; // max 5
+    return previousState < 5 ? previousState + 1 : previousState;
   }
   if (change === "remove") {
     return previousState > 0 ? previousState - 1 : 0;
@@ -29,7 +27,6 @@ function QuantityCounter() {
         action={formAction}
         style={{ display: "flex", gap: "10px", alignItems: "center" }}
       >
-        {/* The clicked button's name and value are sent in formData */}
         <button type="submit" name="change" value="remove" disabled={isPending}>
           -
         </button>

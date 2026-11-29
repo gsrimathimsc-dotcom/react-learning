@@ -1,10 +1,7 @@
-// CounterReducer.jsx
 import { useReducer } from "react";
 
-// 1. Starting value
 const initialState = { count: 0, step: 1 };
 
-// 2. Reducer: ALL the update rules in one place
 function counterReducer(state, action) {
   switch (action.type) {
     case "INCREMENT":
@@ -12,7 +9,7 @@ function counterReducer(state, action) {
     case "DECREMENT":
       return { ...state, count: state.count - state.step };
     case "SET_STEP":
-      return { ...state, step: action.payload }; // payload = extra data
+      return { ...state, step: action.payload };
     case "RESET":
       return initialState;
     default:
@@ -20,7 +17,6 @@ function counterReducer(state, action) {
   }
 }
 
-// 3. Component
 function CounterReducer() {
   const [state, dispatch] = useReducer(counterReducer, initialState);
 

@@ -1,4 +1,3 @@
-// FormEvents.jsx
 import { useState } from "react";
 
 function FormEvents() {
@@ -9,7 +8,7 @@ function FormEvents() {
   const [submitted, setSubmitted] = useState(null);
 
   function handleSubmit(e) {
-    e.preventDefault(); // stops the page from reloading
+    e.preventDefault();
     if (name.trim() === "") {
       alert("Please enter a name");
       return;
@@ -51,7 +50,7 @@ function FormEvents() {
           <input
             type="checkbox"
             checked={agree}
-            onChange={(e) => setAgree(e.target.checked)} // checked, not value
+            onChange={(e) => setAgree(e.target.checked)}
           />
           Gift wrap
         </label>

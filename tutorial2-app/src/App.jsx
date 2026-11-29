@@ -1,7 +1,4 @@
-// App.jsx
-import WithoutCallback from "./callback/WithoutCallback";
-import WithCallback from "./callback/WithCallback";
-import CallbackWithEffect from "./callback/CallbackWithEffect";
+import LanguageDemo from "./language/LanguageDemo";
 
 function App() {
   return (
@@ -9,20 +6,12 @@ function App() {
       style={{
         fontFamily: "Arial",
         padding: "20px",
-        maxWidth: "800px",
+        maxWidth: "750px",
         margin: "0 auto",
       }}
     >
-      <h1>useCallback</h1>
-
-      <h2>1 & 2. Child Re-renders: Without vs With useCallback</h2>
-      <div style={{ display: "flex", gap: "15px", flexWrap: "wrap" }}>
-        <WithoutCallback />
-        <WithCallback />
-      </div>
-
-      <h2>3. useCallback as a useEffect Dependency</h2>
-      <CallbackWithEffect />
+      <h1>useContext (Language Switcher)</h1>
+      <LanguageDemo />
     </div>
   );
 }

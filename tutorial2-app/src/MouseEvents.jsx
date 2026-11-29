@@ -1,4 +1,3 @@
-// MouseEvents.jsx
 import { useState } from "react";
 
 function MouseEvents() {
@@ -10,7 +9,6 @@ function MouseEvents() {
     <div
       style={{ border: "1px solid #ccc", padding: "10px", margin: "10px 0" }}
     >
-      {/* 1. Hover: onMouseEnter and onMouseLeave */}
       <div
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
@@ -27,7 +25,6 @@ function MouseEvents() {
         🧸 Teddy Bear - {isHovered ? "Buy now for ₹499!" : "Hover over me"}
       </div>
 
-      {/* 2. Mouse move: track the cursor position */}
       <div
         onMouseMove={(e) =>
           setPosition({ x: e.nativeEvent.offsetX, y: e.nativeEvent.offsetY })
@@ -42,10 +39,9 @@ function MouseEvents() {
         Move your mouse here → X: {position.x}, Y: {position.y}
       </div>
 
-      {/* 3. Right-click: onContextMenu */}
       <div
         onContextMenu={(e) => {
-          e.preventDefault(); // stops the browser's own right-click menu
+          e.preventDefault();
           setMessage("Right-click detected! Custom menu could open here.");
         }}
         style={{

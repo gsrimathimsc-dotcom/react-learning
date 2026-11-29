@@ -1,21 +1,20 @@
-// Stopwatch.jsx
 import { useRef, useState } from "react";
 
 function Stopwatch() {
-  const [time, setTime] = useState(0); // shown on screen → state
+  const [time, setTime] = useState(0);
   const [isRunning, setIsRunning] = useState(false);
-  const intervalRef = useRef(null); // the timer id is NOT shown → ref
+  const intervalRef = useRef(null);
 
   function start() {
-    if (intervalRef.current !== null) return; // already running
+    if (intervalRef.current !== null) return;
     setIsRunning(true);
     intervalRef.current = setInterval(() => {
-      setTime((prev) => prev + 10); // +10 ms
+      setTime((prev) => prev + 10);
     }, 10);
   }
 
   function stop() {
-    clearInterval(intervalRef.current); // the ref gives us the id to stop it
+    clearInterval(intervalRef.current);
     intervalRef.current = null;
     setIsRunning(false);
   }

@@ -1,6 +1,3 @@
-// CartSummary.jsx
-// Reads the SAME cart that ProductList uses.
-
 function CartSummary({ cart, onRemove, onClear }) {
   const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);

@@ -1,4 +1,3 @@
-// Wishlist.jsx
 import { useReducer, useEffect, useState } from "react";
 import { wishlistReducer, loadWishlist, saveWishlist } from "./wishlistReducer";
 
@@ -8,7 +7,7 @@ const defaultItems = [
 ];
 
 function Wishlist() {
-  // Lazy init: loadWishlist(defaultItems) runs only on the first render
+  
   const [state, dispatch] = useReducer(
     wishlistReducer,
     defaultItems,
@@ -16,7 +15,7 @@ function Wishlist() {
   );
   const [input, setInput] = useState("");
 
-  // Save to localStorage whenever the wishlist changes
+ 
   useEffect(() => {
     saveWishlist(state);
   }, [state]);

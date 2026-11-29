@@ -1,6 +1,3 @@
-// SimpleList.jsx
-// .map() turns each array item into a JSX element.
-
 function SimpleList() {
   const fruits = ["Apple", "Banana", "Mango", "Orange"];
 
@@ -15,7 +12,6 @@ function SimpleList() {
         ))}
       </ul>
 
-      {/* The index (position number) is the second parameter of map */}
       <h3>Numbered</h3>
       {fruits.map((fruit, index) => (
         <p key={fruit}>

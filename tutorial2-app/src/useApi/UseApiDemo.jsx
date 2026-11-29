@@ -1,4 +1,3 @@
-// UseApiDemo.jsx
 import { use, useState } from "react";
 import { ThemeContext, UserContext, DiscountContext } from "./contexts";
 
@@ -9,7 +8,6 @@ const box = {
   margin: "10px 0",
 };
 
-// ================= 1. Basic: same as useContext =================
 function ThemeLabel() {
   const theme = use(ThemeContext);
   return (
@@ -19,11 +17,9 @@ function ThemeLabel() {
   );
 }
 
-// ================= 2. use() inside an IF =================
-// useContext can't be called inside if, but use() can.
 function PriceTag({ price, showDiscount }) {
   if (showDiscount) {
-    const discount = use(DiscountContext); // ✅ read only when needed
+    const discount = use(DiscountContext);
     const finalPrice = Math.round(price - (price * discount) / 100);
     return (
       <p>
@@ -35,13 +31,12 @@ function PriceTag({ price, showDiscount }) {
   return <p>₹{price}</p>;
 }
 
-// ================= 3. use() AFTER an early return =================
 function WelcomeMessage({ isGuestMode }) {
   if (isGuestMode) {
-    return <p>👋 Welcome, Guest! Please log in.</p>; // exits early
+    return <p>👋 Welcome, Guest! Please log in.</p>;
   }
 
-  const user = use(UserContext); // ✅ allowed after return
+  const user = use(UserContext);
   return (
     <p>
       👋 Welcome back, <b>{user?.name ?? "Unknown"}</b>!
@@ -49,12 +44,11 @@ function WelcomeMessage({ isGuestMode }) {
   );
 }
 
-// ================= 4. use() inside a LOOP (map) =================
 function ProductList({ products }) {
   return (
     <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
       {products.map((p) => {
-        const theme = use(ThemeContext); // ✅ allowed inside map
+        const theme = use(ThemeContext);
         return (
           <div
             key={p.id}
@@ -74,7 +68,6 @@ function ProductList({ products }) {
   );
 }
 
-// ================= 5. Reading several contexts =================
 function Navbar() {
   const theme = use(ThemeContext);
   const user = use(UserContext);
@@ -100,7 +93,6 @@ function Navbar() {
   );
 }
 
-// ================= PARENT: holds the state and provides it =================
 function UseApiDemo() {
   const [theme, setTheme] = useState("light");
   const [user, setUser] = useState({ name: "Srimathi" });
@@ -114,7 +106,6 @@ function UseApiDemo() {
   ];
 
   return (
-    // React 19: <Context value={...}> works without .Provider
     <ThemeContext value={theme}>
       <UserContext value={user}>
         <DiscountContext value={discount}>
@@ -128,7 +119,6 @@ function UseApiDemo() {
           >
             <Navbar />
 
-            {/* Controls */}
             <div style={box}>
               <button
                 onClick={() =>

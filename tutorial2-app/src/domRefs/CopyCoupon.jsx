@@ -1,4 +1,3 @@
-// CopyCoupon.jsx
 import { useRef, useState } from "react";
 
 function CopyCoupon() {
@@ -6,8 +5,8 @@ function CopyCoupon() {
   const [copied, setCopied] = useState(false);
 
   async function copyCode() {
-    couponRef.current.select(); // highlight the text
-    await navigator.clipboard.writeText(couponRef.current.value); // copy it
+    couponRef.current.select();
+    await navigator.clipboard.writeText(couponRef.current.value);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   }

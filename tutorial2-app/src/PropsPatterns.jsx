@@ -1,8 +1,5 @@
-// PropsPatterns.jsx
 import CardWrapper from "./CardWrapper";
 
-// ---------- Pattern 1: Default Props ----------
-// If the parent doesn't send name or role, the default values are used.
 function Greeting({ name = "Guest", role = "Student" }) {
   return (
     <p>
@@ -11,9 +8,6 @@ function Greeting({ name = "Guest", role = "Student" }) {
   );
 }
 
-// ---------- Pattern 2: Forwarding Props with the Spread Operator ----------
-// label and variant are used here. Everything else (onClick, disabled, title...)
-// is collected in "rest" and passed on to the real <button>.
 function Button({ label, variant = "primary", ...rest }) {
   const colors = {
     primary: "#1976d2",
@@ -40,7 +34,6 @@ function Button({ label, variant = "primary", ...rest }) {
   );
 }
 
-// ---------- Pattern 3: Passing JSX as Children ----------
 function Highlight({ children }) {
   return (
     <div
@@ -55,9 +48,7 @@ function Highlight({ children }) {
   );
 }
 
-// ---------- Pattern 4: Nested Components (User Profile) ----------
 function Avatar({ name, size = 60 }) {
-  // First letters of the name, e.g. "G Srimathi" → "GS"
   const initials = name
     .split(" ")
     .map((word) => word[0])
@@ -99,13 +90,11 @@ function UserProfile({ user }) {
   return (
     <div style={{ display: "flex", gap: "15px", alignItems: "center" }}>
       <Avatar name={user.name} />
-      {/* Spread an object: every property of user becomes a prop */}
       <UserDetails {...user} />
     </div>
   );
 }
 
-// ---------- Main component: shows every pattern ----------
 function PropsPatterns() {
   const user = {
     name: "G Srimathi",
@@ -122,14 +111,12 @@ function PropsPatterns() {
 
   return (
     <div>
-      {/* 1. Default props */}
       <CardWrapper title="1. Default Props">
         <Greeting name="Srimathi" role="Trainer" />
         <Greeting />
         <Greeting name="Ravi" />
       </CardWrapper>
 
-      {/* 2. Forwarding props with spread */}
       <CardWrapper title="2. Forwarding Props (Spread Operator)">
         <Button label="Save" onClick={() => alert("Saved!")} />
         <Button label="Delete" variant="danger" title="Delete this item" onClick={() => alert("Deleted!")} />
@@ -137,7 +124,6 @@ function PropsPatterns() {
         <Button {...buttonProps} />
       </CardWrapper>
 
-      {/* 3. JSX as children, plus JSX as a normal prop (footer) */}
       <CardWrapper
         title="3. Passing JSX as Children"
         footer={<small>This footer was passed as a JSX prop</small>}
@@ -150,7 +136,6 @@ function PropsPatterns() {
         </Highlight>
       </CardWrapper>
 
-      {/* 4. Nested components, with a style forwarded to CardWrapper */}
       <CardWrapper
         title="4. Nested Components - User Profile"
         style={{ borderColor: "#2e7d32", backgroundColor: "#f1f8e9" }}

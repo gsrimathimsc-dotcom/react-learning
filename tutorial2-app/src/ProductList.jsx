@@ -1,6 +1,3 @@
-// ProductList.jsx
-
-// Child component: shows one product
 function ProductItem({ title, price, inStock }) {
   return (
     <div
@@ -21,7 +18,6 @@ function ProductItem({ title, price, inStock }) {
   );
 }
 
-// Parent component: loops over the array
 function ProductList() {
   const products = [
     { id: 1, title: "Teddy Bear", price: 499, inStock: true },
@@ -36,7 +32,7 @@ function ProductList() {
       <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
         {products.map((product) => (
           <ProductItem
-            key={product.id} // a unique id is the best key
+            key={product.id}
             title={product.title}
             price={product.price}
             inStock={product.inStock}

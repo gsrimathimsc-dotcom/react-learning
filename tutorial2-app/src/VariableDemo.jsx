@@ -1,9 +1,4 @@
-// VariableDemo.jsx
-// Work out the logic BEFORE return, store the result in variables,
-// then just use {variable} inside the JSX.
-
 function VariableDemo({ orderId, status, amount }) {
-  // ----- Logic 1: choose a message and color for each status -----
   let statusMessage;
   let statusColor;
 
@@ -24,10 +19,9 @@ function VariableDemo({ orderId, status, amount }) {
     statusColor = "gray";
   }
 
-  // ----- Logic 2: work out the delivery charge -----
   let deliveryCharge;
   if (amount >= 1000) {
-    deliveryCharge = 0; // free delivery
+    deliveryCharge = 0;
   } else if (amount >= 500) {
     deliveryCharge = 40;
   } else {
@@ -36,7 +30,6 @@ function VariableDemo({ orderId, status, amount }) {
 
   const total = amount + deliveryCharge;
 
-  // ----- Logic 3: store JSX in a variable -----
   let actionButton = null;
   if (status === "placed") {
     actionButton = <button>Cancel Order</button>;
@@ -44,7 +37,6 @@ function VariableDemo({ orderId, status, amount }) {
     actionButton = <button>Write a Review</button>;
   }
 
-  // ----- The JSX stays short and clean -----
   return (
     <div
       style={{

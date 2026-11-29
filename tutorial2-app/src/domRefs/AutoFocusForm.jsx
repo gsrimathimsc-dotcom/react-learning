@@ -1,4 +1,3 @@
-// AutoFocusForm.jsx
 import { useRef, useEffect, useState } from "react";
 
 function AutoFocusForm() {
@@ -7,12 +6,10 @@ function AutoFocusForm() {
   const phoneRef = useRef(null);
   const [message, setMessage] = useState("");
 
-  // Focus the first input when the page loads
   useEffect(() => {
     nameRef.current.focus();
   }, []);
 
-  // Pressing Enter moves to the next field
   function handleKeyDown(e, nextRef) {
     if (e.key === "Enter") {
       e.preventDefault();
@@ -20,7 +17,6 @@ function AutoFocusForm() {
     }
   }
 
-  // On submit, focus the FIRST empty field
   function handleSubmit(e) {
     e.preventDefault();
     const fields = [

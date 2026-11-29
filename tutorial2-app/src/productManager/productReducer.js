@@ -1,4 +1,3 @@
-// productReducer.js
 import { ACTIONS } from "./productTypes";
 
 export const emptyForm = {
@@ -13,15 +12,14 @@ export const initialState = {
   loading: false,
   error: null,
   form: emptyForm,
-  editingId: null, // null = adding, a number = editing that product
+  editingId: null,
   searchText: "",
   filterCategory: "All",
   sortBy: "none",
-  history: [], // earlier product lists, for undo
+  history: [],
   message: "",
 };
 
-// Helper: save the current list to history before changing it (keeps the last 10)
 function withHistory(state, newProducts, message) {
   return {
     ...state,
@@ -33,7 +31,6 @@ function withHistory(state, newProducts, message) {
 
 export function productReducer(state, action) {
   switch (action.type) {
-    // ---------- LOADING ----------
     case ACTIONS.FETCH_START:
       return { ...state, loading: true, error: null };
 
@@ -48,7 +45,6 @@ export function productReducer(state, action) {
     case ACTIONS.FETCH_ERROR:
       return { ...state, loading: false, error: action.payload };
 
-    // ---------- PRODUCTS ----------
     case ACTIONS.ADD_PRODUCT: {
       const newProducts = [...state.products, action.payload];
       return {
@@ -90,7 +86,6 @@ export function productReducer(state, action) {
       return withHistory(state, newProducts, "🔁 Stock status changed");
     }
 
-    // ---------- FORM ----------
     case ACTIONS.FORM_CHANGE: {
       const { field, value } = action.payload;
       return { ...state, form: { ...state.form, [field]: value } };
@@ -115,7 +110,6 @@ export function productReducer(state, action) {
     case ACTIONS.CANCEL_EDIT:
       return { ...state, editingId: null, form: emptyForm };
 
-    // ---------- SEARCH / FILTER / SORT ----------
     case ACTIONS.SET_SEARCH:
       return { ...state, searchText: action.payload };
 
@@ -125,7 +119,6 @@ export function productReducer(state, action) {
     case ACTIONS.SET_SORT:
       return { ...state, sortBy: action.payload };
 
-    // ---------- UNDO ----------
     case ACTIONS.UNDO: {
       if (state.history.length === 0) return state;
       const previous = state.history[state.history.length - 1];
@@ -139,7 +132,6 @@ export function productReducer(state, action) {
       };
     }
 
-    // ---------- MESSAGE ----------
     case ACTIONS.SET_MESSAGE:
       return { ...state, message: action.payload };
 
@@ -148,7 +140,6 @@ export function productReducer(state, action) {
   }
 }
 
-// Selector: works out the visible list from the state (filter + search + sort)
 export function getVisibleProducts(state) {
   let list = state.products;
 

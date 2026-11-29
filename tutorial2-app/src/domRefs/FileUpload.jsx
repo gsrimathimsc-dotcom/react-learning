@@ -1,4 +1,3 @@
-// FileUpload.jsx
 import { useRef, useState } from "react";
 
 function FileUpload() {
@@ -7,27 +6,26 @@ function FileUpload() {
   const [fileName, setFileName] = useState("");
 
   function openFilePicker() {
-    fileInputRef.current.click(); // clicks the HIDDEN input for us
+    fileInputRef.current.click();
   }
 
   function handleFileChange(e) {
     const file = e.target.files[0];
     if (!file) return;
     setFileName(file.name + " (" + Math.round(file.size / 1024) + " KB)");
-    setPreview(URL.createObjectURL(file)); // a temporary link to show the image
+    setPreview(URL.createObjectURL(file));
   }
 
   function removeFile() {
     setPreview(null);
     setFileName("");
-    fileInputRef.current.value = ""; // reset the input so the same file can be chosen again
+    fileInputRef.current.value = "";
   }
 
   return (
     <div
       style={{ border: "1px solid #ccc", padding: "10px", margin: "10px 0" }}
     >
-      {/* The real input is hidden, because its default look is plain */}
       <input
         ref={fileInputRef}
         type="file"
@@ -36,7 +34,6 @@ function FileUpload() {
         style={{ display: "none" }}
       />
 
-      {/* A custom-styled button */}
       <button
         onClick={openFilePicker}
         style={{

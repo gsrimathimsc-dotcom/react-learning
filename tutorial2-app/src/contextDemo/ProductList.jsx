@@ -1,7 +1,6 @@
-// ProductList.jsx
-import { useTheme } from "../context/ThemeContext";
-import { useAuth } from "../context/AuthContext";
-import { useCart } from "../context/CartContext";
+import { useTheme } from "../context/useTheme";
+import { useAuth } from "../context/useAuth";
+import { useCart } from "../context/useCart";
 
 const products = [
   { id: 1, name: "Teddy Bear", price: 499 },
@@ -10,7 +9,6 @@ const products = [
   { id: 4, name: "Toy Train", price: 999 },
 ];
 
-// ProductCard is nested inside ProductList, yet it reads the context directly
 function ProductCard({ product }) {
   const { colors } = useTheme();
   const { isLoggedIn, user } = useAuth();

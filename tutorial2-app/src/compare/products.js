@@ -1,4 +1,3 @@
-// products.js
 export const products = [
   { id: 1, name: "Teddy Bear", price: 499 },
   { id: 2, name: "RC Car", price: 1299 },

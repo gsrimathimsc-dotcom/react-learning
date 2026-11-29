@@ -1,7 +1,5 @@
-// CounterLazy.jsx
 import { useReducer } from "react";
 
-// init function: builds the starting state from a starting number
 function init(startCount) {
   console.log("🟢 init() ran with", startCount);
   return {
@@ -21,14 +19,13 @@ function reducer(state, action) {
       return { count: next, history: [...state.history, next] };
     }
     case "reset":
-      return init(action.payload); // reuse init to reset, with no duplicated code
+      return init(action.payload);
     default:
       return state;
   }
 }
 
 function CounterLazy({ startCount = 10 }) {
-  //                                     reducer  initialArg  init
   const [state, dispatch] = useReducer(reducer, startCount, init);
 
   return (

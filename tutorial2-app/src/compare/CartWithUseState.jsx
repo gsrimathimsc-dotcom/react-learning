@@ -1,14 +1,11 @@
-// CartWithUseState.jsx
 import { useState } from "react";
 import { products, boxStyle } from "./products";
 
 function CartWithUseState() {
-  // ===== STATE: separate variables =====
   const [items, setItems] = useState([]);
   const [coupon, setCoupon] = useState(null);
   const [couponInput, setCouponInput] = useState("");
 
-  // ===== LOGIC: spread across many handler functions =====
   function addItem(product) {
     setItems((prev) => {
       const exists = prev.find((i) => i.id === product.id);
@@ -43,11 +40,10 @@ function CartWithUseState() {
   }
 
   function clearCart() {
-    setItems([]); // two separate updates
-    setCoupon(null); // easy to forget one of them
+    setItems([]);
+    setCoupon(null);
   }
 
-  // ===== Derived values =====
   const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
   const discount = coupon ? Math.round(subtotal * 0.1) : 0;
 

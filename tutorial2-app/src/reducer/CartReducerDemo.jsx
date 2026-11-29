@@ -1,4 +1,3 @@
-// CartReducerDemo.jsx
 import { useReducer, useState } from "react";
 import { cartReducer, initialCartState } from "./cartReducer";
 
@@ -10,9 +9,8 @@ const products = [
 
 function CartReducerDemo() {
   const [cart, dispatch] = useReducer(cartReducer, initialCartState);
-  const [couponInput, setCouponInput] = useState(""); // useState is fine for simple values
+  const [couponInput, setCouponInput] = useState("");
 
-  // Derived values: calculated from the state
   const subtotal = cart.items.reduce(
     (sum, item) => sum + item.price * item.qty,
     0,
@@ -34,7 +32,6 @@ function CartReducerDemo() {
 
   return (
     <div>
-      {/* Products */}
       <div style={box}>
         <h3>🧸 Products</h3>
         {products.map((p) => (
@@ -47,7 +44,6 @@ function CartReducerDemo() {
         ))}
       </div>
 
-      {/* Cart */}
       <div style={{ ...box, borderColor: "#1976d2" }}>
         <h3>🛒 Cart ({itemCount} items)</h3>
 
@@ -82,7 +78,6 @@ function CartReducerDemo() {
           ))
         )}
 
-        {/* Coupon */}
         {cart.coupon ? (
           <p style={{ color: "green" }}>
             ✅ Coupon {cart.coupon} applied{" "}
@@ -114,7 +109,6 @@ function CartReducerDemo() {
         </button>
       </div>
 
-      {/* Live state, for learning */}
       <div style={{ ...box, backgroundColor: "#f5f5f5" }}>
         <h3>Current State</h3>
         <pre>{JSON.stringify(cart, null, 2)}</pre>

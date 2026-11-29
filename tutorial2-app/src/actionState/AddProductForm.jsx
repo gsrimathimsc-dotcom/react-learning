@@ -1,4 +1,3 @@
-// AddProductForm.jsx
 import { useActionState } from "react";
 import { saveProduct } from "./fakeApi";
 import SubmitButton from "./SubmitButton";
@@ -11,28 +10,23 @@ const initialState = {
 };
 
 async function addProductAction(previousState, formData) {
-  // 1. Read all the fields
   const fields = {
     name: formData.get("name").trim(),
     price: formData.get("price"),
     category: formData.get("category"),
   };
 
-  // 2. Validate each field
   const errors = {};
   if (fields.name.length < 3) errors.name = "Name must be at least 3 letters";
   if (!fields.price || Number(fields.price) <= 0)
     errors.price = "Price must be more than 0";
 
   if (Object.keys(errors).length > 0) {
-    // Return the errors AND the typed values, so the user doesn't lose them
     return { ...previousState, errors, fields, message: "" };
   }
 
-  // 3. Save to the "server"
   const saved = await saveProduct({ ...fields, price: Number(fields.price) });
 
-  // 4. Success: clear the form and add the product to the list
   return {
     errors: {},
     message: `✅ "${saved.name}" added successfully`,

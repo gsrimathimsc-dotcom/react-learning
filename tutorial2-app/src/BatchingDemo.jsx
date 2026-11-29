@@ -1,4 +1,3 @@
-// BatchingDemo.jsx
 import { useState, useEffect, useRef } from "react";
 import { flushSync } from "react-dom";
 
@@ -10,9 +9,6 @@ function BatchingDemo() {
   const [status, setStatus] = useState("Idle");
   const [products, setProducts] = useState([]);
 
-  // ---------- Render counter ----------
-  // useEffect with no dependency list runs once after EVERY render,
-  // so it counts how many times the screen was actually updated.
   const renderCount = useRef(0);
   const renderLabel = useRef(null);
   useEffect(() => {
@@ -24,21 +20,18 @@ function BatchingDemo() {
 
   const box = { border: "1px solid #ccc", padding: "10px", margin: "10px 0" };
 
-  // 1. Several different setters in one event → 1 render
   function updateProfile() {
     setName("Priya");
     setAge(25);
     setCity("Chennai");
   }
 
-  // 2. The same setter three times → 1 render, value +3
   function addThree() {
     setCount((prev) => prev + 1);
     setCount((prev) => prev + 1);
     setCount((prev) => prev + 1);
   }
 
-  // 3. Inside setTimeout → still 1 render (automatic batching, React 18+)
   function updateLater() {
     setTimeout(() => {
       setCount((prev) => prev + 10);
@@ -46,19 +39,17 @@ function BatchingDemo() {
     }, 1000);
   }
 
-  // 4. Inside async code (like fetching from an API) → still 1 render per batch
   async function loadProducts() {
-    setStatus("Loading..."); // batch 1
-    await new Promise((resolve) => setTimeout(resolve, 1500)); // pretend API call
-    setProducts(["Teddy Bear", "RC Car", "Puzzle"]); // batch 2
-    setStatus("Loaded ✅"); // batch 2 (same render)
+    setStatus("Loading...");
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    setProducts(["Teddy Bear", "RC Car", "Puzzle"]);
+    setStatus("Loaded ✅");
   }
 
-  // 5. flushSync → turns batching OFF, so each update renders separately
   function withoutBatching() {
-    flushSync(() => setName("Ravi")); // render
-    flushSync(() => setAge(30)); // render
-    flushSync(() => setCity("Madurai")); // render
+    flushSync(() => setName("Ravi"));
+    flushSync(() => setAge(30));
+    flushSync(() => setCity("Madurai"));
   }
 
   function resetAll() {

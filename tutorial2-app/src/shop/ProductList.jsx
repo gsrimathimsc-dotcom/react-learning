@@ -1,7 +1,3 @@
-// ProductList.jsx
-// Receives products and cart from the parent.
-// It uses the cart to show "Added (2)" on each product.
-
 function ProductList({ products, cart, onAddToCart }) {
   if (products.length === 0) {
     return <p style={{ color: "gray" }}>No toys match your search.</p>;
@@ -10,7 +6,6 @@ function ProductList({ products, cart, onAddToCart }) {
   return (
     <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
       {products.map((product) => {
-        // Look this product up in the SHARED cart
         const cartItem = cart.find((item) => item.id === product.id);
 
         return (

@@ -1,12 +1,9 @@
-// ContextSolution.jsx
 import { createContext, useContext, useState } from "react";
 
-// 1. Create the context
 const StoreContext = createContext();
 
-// ===================== The components that USE the data read it directly =====================
 function UserMenu() {
-  const { user, cart, handleLogout } = useContext(StoreContext); // ✅ direct access
+  const { user, cart, handleLogout } = useContext(StoreContext);
   return (
     <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
       <span>👤 {user.name}</span>
@@ -17,7 +14,7 @@ function UserMenu() {
 }
 
 function ProductCard({ product }) {
-  const { theme, handleAddToCart } = useContext(StoreContext); // ✅ direct access
+  const { theme, handleAddToCart } = useContext(StoreContext);
   return (
     <div
       style={{
@@ -35,7 +32,6 @@ function ProductCard({ product }) {
   );
 }
 
-// ===================== The middle components: NO extra props now =====================
 function Navbar() {
   return (
     <nav
@@ -102,7 +98,6 @@ function Layout({ products }) {
   );
 }
 
-// ===================== Owner: provides the data to everything inside =====================
 function ContextSolution() {
   const [user, setUser] = useState({ name: "Srimathi" });
   const [theme, setTheme] = useState("light");
@@ -124,7 +119,6 @@ function ContextSolution() {
   }
 
   return (
-    // 2. Wrap the tree in a Provider and give it the values
     <StoreContext.Provider
       value={{ user, theme, cart, handleAddToCart, handleLogout }}
     >

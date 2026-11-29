@@ -1,11 +1,8 @@
-// CartWithUseReducer.jsx
 import { useReducer, useState } from "react";
 import { products, boxStyle } from "./products";
 
-// ===== STATE: one object =====
 const initialState = { items: [], coupon: null };
 
-// ===== LOGIC: all in ONE place (the reducer) =====
 function cartReducer(state, action) {
   switch (action.type) {
     case "ADD": {
@@ -42,7 +39,7 @@ function cartReducer(state, action) {
       return { ...state, coupon: action.payload };
 
     case "CLEAR":
-      return initialState; // one line resets EVERYTHING
+      return initialState;
 
     default:
       return state;
@@ -50,10 +47,8 @@ function cartReducer(state, action) {
 }
 
 function CartWithUseReducer() {
-  // useReducer → the cart (complex, many actions)
   const [state, dispatch] = useReducer(cartReducer, initialState);
 
-  // useState → the input box (simple, just text)
   const [couponInput, setCouponInput] = useState("");
 
   function applyCoupon() {

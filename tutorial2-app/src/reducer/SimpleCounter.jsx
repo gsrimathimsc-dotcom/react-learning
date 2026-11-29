@@ -1,7 +1,5 @@
-// SimpleCounter.jsx
 import { useReducer } from "react";
 
-// Reducer: receives the current state (a number) and an action
 function reducer(state, action) {
   if (action.type === "increment") {
     return state + 1;
@@ -16,7 +14,6 @@ function reducer(state, action) {
 }
 
 function SimpleCounter() {
-  //     state     dispatch                 reducer   initial state
   const [count, dispatch] = useReducer(reducer, 0);
 
   return (

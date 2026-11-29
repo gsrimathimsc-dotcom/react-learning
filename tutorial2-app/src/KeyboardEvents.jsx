@@ -1,4 +1,3 @@
-// KeyboardEvents.jsx
 import { useState } from "react";
 
 function KeyboardEvents() {
@@ -7,15 +6,15 @@ function KeyboardEvents() {
   const [toys, setToys] = useState(["Teddy Bear"]);
 
   function handleKeyDown(e) {
-    setLastKey(e.key);                       // the name of the key pressed
+    setLastKey(e.key);
 
     if (e.key === "Enter" && text.trim() !== "") {
-      setToys([...toys, text]);              // add to the list
-      setText("");                           // clear the input
+      setToys([...toys, text]);
+      setText("");
     }
 
     if (e.key === "Escape") {
-      setText("");                           // clear on Esc
+      setText("");
     }
   }
 
@@ -23,8 +22,8 @@ function KeyboardEvents() {
     <div style={{ border: "1px solid #ccc", padding: "10px", margin: "10px 0" }}>
       <input
         value={text}
-        onChange={(e) => setText(e.target.value)}   // runs on every letter typed
-        onKeyDown={handleKeyDown}                   // runs on every key press
+        onChange={(e) => setText(e.target.value)}
+        onKeyDown={handleKeyDown}
         placeholder="Type a toy name and press Enter"
         style={{ padding: "6px", width: "260px" }}
       />

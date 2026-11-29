@@ -1,7 +1,3 @@
-// SearchBar.jsx
-// Has NO state of its own. It shows the value from the parent
-// and tells the parent when the text changes.
-
 function SearchBar({ searchText, onSearch }) {
   return (
     <div style={{ marginBottom: "10px" }}>

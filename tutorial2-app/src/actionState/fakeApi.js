@@ -1,6 +1,3 @@
-// fakeApi.js
-// Simulates a slow server so you can see the "pending" state.
-
 export function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }

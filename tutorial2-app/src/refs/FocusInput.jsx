@@ -1,15 +1,14 @@
-// FocusInput.jsx
 import { useRef } from "react";
 
 function FocusInput() {
-  const inputRef = useRef(null); // will point to the <input> element
+  const inputRef = useRef(null);
 
   function handleFocus() {
-    inputRef.current.focus(); // the real DOM input → focus()
+    inputRef.current.focus();
   }
 
   function handleSelect() {
-    inputRef.current.select(); // highlight the text
+    inputRef.current.select();
   }
 
   function handleClear() {
@@ -26,7 +25,6 @@ function FocusInput() {
     <div
       style={{ border: "1px solid #ccc", padding: "10px", margin: "10px 0" }}
     >
-      {/* ref={inputRef} connects the ref to this element */}
       <input
         ref={inputRef}
         defaultValue="Teddy Bear"

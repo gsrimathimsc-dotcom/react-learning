@@ -1,4 +1,3 @@
-// ChatBox.jsx
 import { useRef, useEffect, useState } from "react";
 
 function ChatBox() {
@@ -9,7 +8,6 @@ function ChatBox() {
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
 
-  // Scroll to the bottom whenever messages change
   useEffect(() => {
     bottomRef.current.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
@@ -21,9 +19,8 @@ function ChatBox() {
     const userMsg = { id: Date.now(), from: "user", text: input };
     setMessages((prev) => [...prev, userMsg]);
     setInput("");
-    inputRef.current.focus(); // keep typing without clicking the box
+    inputRef.current.focus();
 
-    // Fake reply after 1 second
     setTimeout(() => {
       setMessages((prev) => [
         ...prev,
@@ -74,7 +71,7 @@ function ChatBox() {
             </span>
           </div>
         ))}
-        <div ref={bottomRef} /> {/* an invisible marker at the end */}
+        <div ref={bottomRef} />
       </div>
 
       <form onSubmit={sendMessage} style={{ marginTop: "8px" }}>
