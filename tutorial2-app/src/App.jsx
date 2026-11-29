@@ -1,7 +1,7 @@
 // App.jsx
-import NewsletterForm from "./actionState/NewsletterForm";
-import QuantityCounter from "./actionState/QuantityCounter";
-import AddProductForm from "./actionState/AddProductForm";
+import WithoutCallback from "./callback/WithoutCallback";
+import WithCallback from "./callback/WithCallback";
+import CallbackWithEffect from "./callback/CallbackWithEffect";
 
 function App() {
   return (
@@ -9,20 +9,20 @@ function App() {
       style={{
         fontFamily: "Arial",
         padding: "20px",
-        maxWidth: "700px",
+        maxWidth: "800px",
         margin: "0 auto",
       }}
     >
-      <h1> useActionState (React 19)</h1>
+      <h1>useCallback</h1>
 
-      <h2>1. Newsletter Form</h2>
-      <NewsletterForm />
+      <h2>1 & 2. Child Re-renders: Without vs With useCallback</h2>
+      <div style={{ display: "flex", gap: "15px", flexWrap: "wrap" }}>
+        <WithoutCallback />
+        <WithCallback />
+      </div>
 
-      <h2>2. Quantity Counter (previousState)</h2>
-      <QuantityCounter />
-
-      <h2>3. Add Product (field errors)</h2>
-      <AddProductForm />
+      <h2>3. useCallback as a useEffect Dependency</h2>
+      <CallbackWithEffect />
     </div>
   );
 }
