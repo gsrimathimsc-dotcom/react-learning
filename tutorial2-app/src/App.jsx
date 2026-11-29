@@ -1,4 +1,4 @@
-import LanguageDemo from "./language/LanguageDemo";
+import DebugValueDemo from "./debugValue/DebugValueDemo";
 
 function App() {
   return (
@@ -6,12 +6,12 @@ function App() {
       style={{
         fontFamily: "Arial",
         padding: "20px",
-        maxWidth: "750px",
+        maxWidth: "700px",
         margin: "0 auto",
       }}
     >
-      <h1>useContext (Language Switcher)</h1>
-      <LanguageDemo />
+      <h1>useDebugValue</h1>
+      <DebugValueDemo />
     </div>
   );
 }
