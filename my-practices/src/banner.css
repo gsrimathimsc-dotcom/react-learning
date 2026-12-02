@@ -1,13 +1,31 @@
-.bannerText{
-    color: green;
+.bannerText {
+  color: green;
+}
+.slogan1 {
+  color: blueviolet;
+}
+.code {
+  color: blue;
+}
+.error {
+  color: red;
+}
 
+.student table {
+  color: darkblue;
+  border: 2px solid chocolate;
+  border-collapse: collapse;
 }
-.slogan1{
-    color: blueviolet;
+
+.student th,
+.student td {
+  border: 1px solid chocolate;
+  padding: 8px;
+  text-align: left;
 }
-.code{
-    color:blue
-}
-.error{
-    color:red
+
+.student th {
+  background-color: chocolate;
+  color: white;
+  width: 50 px;
 }
