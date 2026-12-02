@@ -1,14 +1,17 @@
-import "./App.css";
-import { LearnComponents } from "./Components/LearnComponents";
+//import "./App.css";
+//import { LearnComponents } from "./Components/LearnComponents";
+
+import {Header} from "./Components//Header";
 
 function App() {
   return (
-    <>
-      <div>
-        <div> SRIMATHI</div>
-        <LearnComponents />
-      </div>
-    </>
+    
+      <>
+       { /*<div> SRIMATHI</div>
+       <LearnComponents />*/}
+       <Header/>
+      </>
+    
   );
 }
 
