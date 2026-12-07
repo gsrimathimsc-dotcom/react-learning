@@ -1,0 +1,193 @@
+{
+  "posts": [
+    {
+      "id": 1,
+      "title": "Getting Started with React",
+      "body": "React is a JavaScript library for building user interfaces using components."
+    },
+    {
+      "id": 2,
+      "title": "Understanding useState",
+      "body": "useState lets you add state variables to functional components."
+    },
+    {
+      "id": 3,
+      "title": "Working with useEffect",
+      "body": "useEffect runs side effects like API calls after the component renders."
+    },
+    {
+      "id": 4,
+      "title": "Props vs State",
+      "body": "Props are passed from parent to child, while state is managed inside the component."
+    },
+    {
+      "id": 5,
+      "title": "React Router Basics",
+      "body": "React Router lets you navigate between pages without reloading the browser."
+    },
+    {
+      "id": 6,
+      "title": "Fetching Data with Axios",
+      "body": "Axios is a promise-based HTTP client used to call REST APIs."
+    },
+    {
+      "id": 7,
+      "title": "Intro to TanStack Query",
+      "body": "TanStack Query handles fetching, caching and updating server data."
+    },
+    {
+      "id": 8,
+      "title": "Controlled Components",
+      "body": "In controlled components, form input values are stored in React state."
+    },
+    {
+      "id": 9,
+      "title": "Lifting State Up",
+      "body": "Move shared state to the closest common parent to share data between siblings."
+    },
+    {
+      "id": 10,
+      "title": "Context API",
+      "body": "Context provides a way to pass data through the tree without prop drilling."
+    },
+    {
+      "id": 11,
+      "title": "useRef Hook",
+      "body": "useRef stores a mutable value or accesses DOM elements directly."
+    },
+    {
+      "id": 12,
+      "title": "useMemo and useCallback",
+      "body": "These hooks help avoid unnecessary recalculations and re-renders."
+    },
+    {
+      "id": 13,
+      "title": "Custom Hooks",
+      "body": "Custom hooks let you reuse stateful logic across multiple components."
+    },
+    {
+      "id": 14,
+      "title": "Error Boundaries",
+      "body": "Error boundaries catch JavaScript errors in child components and show a fallback UI."
+    },
+    {
+      "id": 15,
+      "title": "Deploying a Vite App",
+      "body": "Run npm run build and deploy the dist folder to a hosting service."
+    }
+  ],
+  "items": [
+    { "id": 1, "name": "Apple", "color": "Red", "vitamin": "Vitamin C" },
+    { "id": 2, "name": "Banana", "color": "Yellow", "vitamin": "Vitamin B6" },
+    { "id": 3, "name": "Orange", "color": "Orange", "vitamin": "Vitamin C" },
+    { "id": 4, "name": "Carrot", "color": "Orange", "vitamin": "Vitamin A" },
+    { "id": 5, "name": "Spinach", "color": "Green", "vitamin": "Vitamin K" },
+    { "id": 6, "name": "Mango", "color": "Yellow", "vitamin": "Vitamin A" },
+    { "id": 7, "name": "Grapes", "color": "Purple", "vitamin": "Vitamin K" },
+    { "id": 8, "name": "Papaya", "color": "Orange", "vitamin": "Vitamin C" },
+    { "id": 9, "name": "Guava", "color": "Green", "vitamin": "Vitamin C" },
+    { "id": 10, "name": "Tomato", "color": "Red", "vitamin": "Vitamin C" },
+    { "id": 11, "name": "Broccoli", "color": "Green", "vitamin": "Vitamin K" },
+    {
+      "id": 12,
+      "name": "Sweet Potato",
+      "color": "Orange",
+      "vitamin": "Vitamin A"
+    },
+    { "id": 13, "name": "Kiwi", "color": "Brown", "vitamin": "Vitamin C" },
+    { "id": 14, "name": "Avocado", "color": "Green", "vitamin": "Vitamin E" },
+    { "id": 15, "name": "Strawberry", "color": "Red", "vitamin": "Vitamin C" }
+  ],
+  "users": [
+    {
+      "id": 1,
+      "name": "Arun Kumar",
+      "email": "arun@example.com",
+      "city": "Chennai"
+    },
+    {
+      "id": 2,
+      "name": "Priya Sharma",
+      "email": "priya@example.com",
+      "city": "Bengaluru"
+    },
+    {
+      "id": 3,
+      "name": "Karthik Raj",
+      "email": "karthik@example.com",
+      "city": "Coimbatore"
+    },
+    {
+      "id": 4,
+      "name": "Divya Menon",
+      "email": "divya@example.com",
+      "city": "Kochi"
+    },
+    {
+      "id": 5,
+      "name": "Rahul Verma",
+      "email": "rahul@example.com",
+      "city": "Delhi"
+    },
+    {
+      "id": 6,
+      "name": "Sneha Patel",
+      "email": "sneha@example.com",
+      "city": "Ahmedabad"
+    },
+    {
+      "id": 7,
+      "name": "Vignesh S",
+      "email": "vignesh@example.com",
+      "city": "Madurai"
+    },
+    {
+      "id": 8,
+      "name": "Anjali Nair",
+      "email": "anjali@example.com",
+      "city": "Trivandrum"
+    },
+    {
+      "id": 9,
+      "name": "Suresh Babu",
+      "email": "suresh@example.com",
+      "city": "Hyderabad"
+    },
+    {
+      "id": 10,
+      "name": "Meena Krishnan",
+      "email": "meena@example.com",
+      "city": "Salem"
+    },
+    {
+      "id": 11,
+      "name": "Rohit Singh",
+      "email": "rohit@example.com",
+      "city": "Mumbai"
+    },
+    {
+      "id": 12,
+      "name": "Lakshmi Devi",
+      "email": "lakshmi@example.com",
+      "city": "Tiruchirappalli"
+    },
+    {
+      "id": 13,
+      "name": "Ajay Reddy",
+      "email": "ajay@example.com",
+      "city": "Vijayawada"
+    },
+    {
+      "id": 14,
+      "name": "Kavya Iyer",
+      "email": "kavya@example.com",
+      "city": "Pune"
+    },
+    {
+      "id": 15,
+      "name": "Manoj Pillai",
+      "email": "manoj@example.com",
+      "city": "Erode"
+    }
+  ]
+}

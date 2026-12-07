@@ -1,0 +1,10 @@
+npm i @tanstack/react-query axios react-router-dom json-server@0.17.4
+npx json-server --watch db.json --port 3001
+"scripts": {
+  add it
+  "server": "json-server --watch db.json --port 3001"
+}
+npm run server
+npm run dev
+
+http://localhost:3001/users/?limit=10&_page=1
