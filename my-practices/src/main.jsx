@@ -1,15 +1,18 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
-import "./banner.css";
+import  "./qr.css";
+//import "./index.css";
+//import "./banner.css";
 
-import "./slogan.css";
+//import "./slogan.css";
 //import App from "./App.jsx";
-import { UserCard } from "./Components/UserCard.jsx";
+//import { UserCard } from "./Components/UserCard.jsx";
+//import { Qrcode } from "./Components/Qrcode.jsx";
+import { GenerateQr } from "./Components/GenerateQr.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     {/*<App />*/}
-    <UserCard/>
+    <GenerateQr/>
   </StrictMode>,
 );
