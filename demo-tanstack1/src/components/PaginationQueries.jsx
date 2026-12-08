@@ -2,11 +2,20 @@ import { useState } from "react";
 import axios from "axios";
 import { useQuery, keepPreviousData } from "@tanstack/react-query";
 
+const PAGE_SIZE = 10;
+
 const fetchItems = async (pageNumber) => {
   const response = await axios.get(
-    `http://localhost:3001/items?_limit=10&_page=${pageNumber}`,
+    `http://localhost:3001/items?_limit=${PAGE_SIZE}&_page=${pageNumber}`,
   );
-  return response.data;
+
+  
+  const totalCount = Number(response.headers["x-total-count"]) || 0;
+
+  return {
+    items: response.data,
+    totalPages: Math.ceil(totalCount / PAGE_SIZE),
+  };
 };
 
 export const PaginationQueries = () => {
@@ -35,14 +44,18 @@ export const PaginationQueries = () => {
     );
   }
 
+  const { items, totalPages } = data;
+
   return (
     <div className="container">
       <h3>Pagination Example</h3>
 
       <ul className="posts">
-        {data.map((item) => (
+        {items.map((item) => (
           <li key={item.id} className="post">
-            <h4>{item.name}</h4>
+            <h4>
+              {item.id}. {item.name}
+            </h4>
             <p>{item.color}</p>
           </li>
         ))}
@@ -56,11 +69,26 @@ export const PaginationQueries = () => {
           Previous
         </button>
 
-        <span>Page {page}</span>
+        {Array.from({ length: totalPages }, (_, i) => i + 1).map(
+          (pageNumber) => (
+            <button
+              key={pageNumber}
+              className={
+                pageNumber === page
+                  ? "btn-pagination active"
+                  : "btn-pagination"
+              }
+              onClick={() => setPage(pageNumber)}
+              disabled={pageNumber === page}
+            >
+              {pageNumber}
+            </button>
+          ),
+        )}
 
         <button
           onClick={() => setPage((prev) => prev + 1)}
-          disabled={data.length < 10}
+          disabled={page === totalPages}
         >
           Next
         </button>

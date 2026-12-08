@@ -15,14 +15,15 @@ function App() {
         <NavLink to="/">Home</NavLink>
         <NavLink to="/regular">RegularFetch</NavLink>
         <NavLink to="/react-query">ReactQueryFetch</NavLink>
-              <NavLink to="/react-click">Load Data By Click</NavLink>
-         <NavLink to="/react-paginated">Pagination</NavLink>      
+        <NavLink to="/react-click">Load Data By Click</NavLink>
+        <NavLink to="/react-paginated">Pagination</NavLink>
       </nav>
 
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/regular" element={<RegularFetch />} />
         <Route path="/react-query" element={<ReactQueryFetch />} />
+        <Route path="/react-click" element={<ReactQueryFetchByClick />} />
         <Route path="/react-query/:postId" element={<ReactQueryById />} />
         <Route path="/react-paginated" element={<PaginationQueries />} />
       </Routes>
