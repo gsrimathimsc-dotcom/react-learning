@@ -7,6 +7,7 @@ import { ReactQueryFetch } from "./components/ReactQueryFetch";
 import { ReactQueryFetchByClick } from "./components/ReactQueryFetchByClick";
 import { ReactQueryById } from "./components/ReactQueryById";
 import { PaginationQueries } from "./components/PaginationQueries";
+import { InfiniteQueries } from "./components/InfiniteQueries";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <NavLink to="/react-query">ReactQueryFetch</NavLink>
         <NavLink to="/react-click">Load Data By Click</NavLink>
         <NavLink to="/react-paginated">Pagination</NavLink>
+        <NavLink to="/react-infinite">Infinite Queries</NavLink>
       </nav>
 
       <Routes>
@@ -26,6 +28,7 @@ function App() {
         <Route path="/react-click" element={<ReactQueryFetchByClick />} />
         <Route path="/react-query/:postId" element={<ReactQueryById />} />
         <Route path="/react-paginated" element={<PaginationQueries />} />
+        <Route path="/react-infinite" element={<InfiniteQueries />} />
       </Routes>
     </BrowserRouter>
   );
