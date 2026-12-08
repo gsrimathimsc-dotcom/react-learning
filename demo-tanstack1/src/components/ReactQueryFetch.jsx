@@ -10,6 +10,8 @@ export const ReactQueryFetch = () => {
   const { data, isLoading, isError, error } = useQuery({
     queryKey: ["posts"],
     queryFn: fetchPosts,
+    refetchInterval:1000,
+    refetchIntervalInBackground:true,
   });
 
   if (isLoading) {
