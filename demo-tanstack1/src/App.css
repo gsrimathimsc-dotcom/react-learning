@@ -57,3 +57,51 @@
 .post:hover {
   background-color: #8be8b8;
 }
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+  padding: 15px;
+  background-color: aliceblue;
+  border-radius: 8px;
+}
+
+.pagination button {
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  background-color: #333;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pagination button:hover:not(:disabled) {
+  background-color: #8be8b8;
+  color: #333;
+}
+
+.pagination button:disabled {
+  background-color: #ccc;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-weight: 600;
+  color: #333;
+  min-width: 70px;
+  text-align: center;
+}
+
+.pagination .fetching {
+  font-size: 13px;
+  font-weight: normal;
+  color: #888;
+  font-style: italic;
+}
