@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 const fetchPosts = async () => {
   const response = await axios.get("http://localhost:3001/posts");
@@ -37,8 +38,10 @@ export const ReactQueryFetch = () => {
       <ul className="posts">
         {data.map((post) => (
           <li key={post.id} className="post">
-            <h4>{post.title}</h4>
-            <p>{post.body}</p>
+            <Link to={`/react-query/${post.id}`}>
+              <h4>{post.title}</h4>
+              <p>{post.body}</p>
+            </Link>
           </li>
         ))}
       </ul>
