@@ -1,7 +1,7 @@
 import "./App.css";
 import { BrowserRouter, Routes, Route, NavLink } from "react-router-dom";
-import { Home } from './components/Home';
-import { RegularFetch } from './components/RegularFetch';
+import { Home } from "./components/Home";
+import { RegularFetch } from "./components/RegularFetch";
 
 function App() {
   return (
