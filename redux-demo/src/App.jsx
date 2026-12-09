@@ -1,22 +1,14 @@
-import { useState } from "react";
 import { GrandParent } from "./component/GrandParent";
+import { TodoInput } from "./component/ToDoInput";
+import { TodoList } from "./component/TodoList";
 
 function App() {
-  const [state, setState] = useState({ count: 0 });
-
   return (
     <>
-      <h1>Prop Drilling</h1>
-      <h3>count : {state.count}</h3>
-
-      <button
-        onClick={() => {
-          setState({ ...state, count: state.count + 1 });
-        }}
-      >
-        Increment
-      </button>
-
+      <h1>Redux Todo</h1>
+      <TodoInput />
+      <TodoList />
+      <hr />
       <GrandParent />
     </>
   );

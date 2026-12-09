@@ -1,0 +1,8 @@
+Concept	One line
+Store	Single object holding all app state
+Slice	State + reducers + actions for one feature
+Action	"What happened", e.g. todo/addTodo
+Reducer	Function that updates state for an action
+dispatch	Sends an action to the store
+useSelector	Reads state in a component
+Provider	Gives the store to the component tree
