@@ -1,11 +1,10 @@
 import { Parent } from "./Parent";
 
 export function GrandParent() {
-  
   return (
-    <div >
+    <div>
       <h2>GrandParent</h2>
-      <Parent user={user} />
+      <Parent />
     </div>
   );
 }

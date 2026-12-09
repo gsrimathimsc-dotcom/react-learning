@@ -1,18 +1,10 @@
-import PropTypes from "prop-types";
 import { Child } from "./Child";
 
-export function Parent({ user }) {
+export function Parent() {
   return (
-    <div >      
+    <div>
       <h3>Parent</h3>
-      <Child user={user} />
+      <Child />
     </div>
   );
 }
-
-Parent.propTypes = {
-  user: PropTypes.shape({
-    name: PropTypes.string.isRequired,
-    role: PropTypes.string.isRequired,
-  }).isRequired,
-};

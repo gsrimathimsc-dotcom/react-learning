@@ -1,6 +1,8 @@
-import PropTypes from "prop-types";
+import { useSelector } from "react-redux";
 
-export function Child({ user }) {
+export function Child() {
+  const user = useSelector((state) => state.user);
+
   return (
     <div>
       <h4>Child</h4>
@@ -9,10 +11,3 @@ export function Child({ user }) {
     </div>
   );
 }
-
-Child.propTypes = {
-  user: PropTypes.shape({
-    name: PropTypes.string.isRequired,
-    role: PropTypes.string.isRequired,
-  }).isRequired,
-};

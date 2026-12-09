@@ -3,7 +3,6 @@ import { GrandParent } from "./component/GrandParent";
 
 function App() {
   const [state, setState] = useState({ count: 0 });
-  const user = { name: "Srimathi", role: "Trainer" };
 
   return (
     <>
@@ -18,7 +17,7 @@ function App() {
         Increment
       </button>
 
-{/*      <GrandParent user={user} />*/}
+      <GrandParent />
     </>
   );
 }
