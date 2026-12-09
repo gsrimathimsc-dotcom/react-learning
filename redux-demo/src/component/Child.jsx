@@ -2,7 +2,7 @@ import PropTypes from "prop-types";
 
 export function Child({ user }) {
   return (
-    <div style={{ border: "2px solid red", padding: "10px" }}>
+    <div>
       <h4>Child</h4>
       <p>Name: {user.name}</p>
       <p>Role: {user.role}</p>

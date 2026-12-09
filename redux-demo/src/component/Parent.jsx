@@ -3,7 +3,7 @@ import { Child } from "./Child";
 
 export function Parent({ user }) {
   return (
-    <div style={{ border: "2px solid green", padding: "10px" }}>
+    <div >      
       <h3>Parent</h3>
       <Child user={user} />
     </div>
