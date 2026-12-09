@@ -26,6 +26,7 @@ function App() {
           Infinite Queries
         </NavLink>
         <NavLink to="/react-infinite-scroll">InfiniteQueryScroll</NavLink>
+        <NavLink to="/react-queries">Multiple Queries</NavLink>
       </nav>
 
       <Routes>
@@ -40,6 +41,7 @@ function App() {
           path="/react-infinite-scroll"
           element={<InfiniteQueryScroll />}
         />
+        <Route path="/react-queries" element={<InfiniteQueries />} />
       </Routes>
     </BrowserRouter>
   );
