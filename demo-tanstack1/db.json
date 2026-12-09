@@ -1,13 +1,8 @@
 {
   "posts": [
     {
-      "id": 1,
-      "title": "Getting Started with React",
-      "body": "React is a JavaScript library for building user interfaces using components."
-    },
-    {
       "id": 2,
-      "title": "Understanding useState",
+      "title": "Understanding useState1",
       "body": "useState lets you add state variables to functional components."
     },
     {
@@ -77,31 +72,126 @@
     }
   ],
   "items": [
-    { "id": 1, "name": "Apple", "color": "Red", "vitamin": "Vitamin C" },
-    { "id": 2, "name": "Banana", "color": "Yellow", "vitamin": "Vitamin B6" },
-    { "id": 3, "name": "Orange", "color": "Orange", "vitamin": "Vitamin C" },
-    { "id": 4, "name": "Carrot", "color": "Orange", "vitamin": "Vitamin A" },
-    { "id": 5, "name": "Spinach", "color": "Green", "vitamin": "Vitamin K" },
-    { "id": 6, "name": "Mango", "color": "Yellow", "vitamin": "Vitamin A" },
-    { "id": 7, "name": "Grapes", "color": "Purple", "vitamin": "Vitamin K" },
-    { "id": 8, "name": "Papaya", "color": "Orange", "vitamin": "Vitamin C" },
-    { "id": 9, "name": "Guava", "color": "Green", "vitamin": "Vitamin C" },
-    { "id": 10, "name": "Tomato", "color": "Red", "vitamin": "Vitamin C" },
-    { "id": 11, "name": "Broccoli", "color": "Green", "vitamin": "Vitamin K" },
+    {
+      "id": 1,
+      "name": "Apple",
+      "color": "Red",
+      "vitamin": "Vitamin C"
+    },
+    {
+      "id": 2,
+      "name": "Banana",
+      "color": "Yellow",
+      "vitamin": "Vitamin B6"
+    },
+    {
+      "id": 3,
+      "name": "Orange",
+      "color": "Orange",
+      "vitamin": "Vitamin C"
+    },
+    {
+      "id": 4,
+      "name": "Carrot",
+      "color": "Orange",
+      "vitamin": "Vitamin A"
+    },
+    {
+      "id": 5,
+      "name": "Spinach",
+      "color": "Green",
+      "vitamin": "Vitamin K"
+    },
+    {
+      "id": 6,
+      "name": "Mango",
+      "color": "Yellow",
+      "vitamin": "Vitamin A"
+    },
+    {
+      "id": 7,
+      "name": "Grapes",
+      "color": "Purple",
+      "vitamin": "Vitamin K"
+    },
+    {
+      "id": 8,
+      "name": "Papaya",
+      "color": "Orange",
+      "vitamin": "Vitamin C"
+    },
+    {
+      "id": 9,
+      "name": "Guava",
+      "color": "Green",
+      "vitamin": "Vitamin C"
+    },
+    {
+      "id": 10,
+      "name": "Tomato",
+      "color": "Red",
+      "vitamin": "Vitamin C"
+    },
+    {
+      "id": 11,
+      "name": "Broccoli",
+      "color": "Green",
+      "vitamin": "Vitamin K"
+    },
     {
       "id": 12,
       "name": "Sweet Potato",
       "color": "Orange",
       "vitamin": "Vitamin A"
     },
-    { "id": 13, "name": "Kiwi", "color": "Brown", "vitamin": "Vitamin C" },
-    { "id": 14, "name": "Avocado", "color": "Green", "vitamin": "Vitamin E" },
-    { "id": 15, "name": "Strawberry", "color": "Red", "vitamin": "Vitamin C" },
-    { "id": 16, "name": "Peach", "color": "Orange", "vitamin": "Vitamin A" },
-    { "id": 17, "name": "Pear", "color": "Green", "vitamin": "Vitamin K" },
-    { "id": 18, "name": "Plum", "color": "Purple", "vitamin": "Vitamin C" },
-    { "id": 19, "name": "Avocado", "color": "Green", "vitamin": "Vitamin E" },
-    { "id": 20, "name": "Fig", "color": "Purple", "vitamin": "Vitamin B6" }
+    {
+      "id": 13,
+      "name": "Kiwi",
+      "color": "Brown",
+      "vitamin": "Vitamin C"
+    },
+    {
+      "id": 14,
+      "name": "Avocado",
+      "color": "Green",
+      "vitamin": "Vitamin E"
+    },
+    {
+      "id": 15,
+      "name": "Strawberry",
+      "color": "Red",
+      "vitamin": "Vitamin C"
+    },
+    {
+      "id": 16,
+      "name": "Peach",
+      "color": "Orange",
+      "vitamin": "Vitamin A"
+    },
+    {
+      "id": 17,
+      "name": "Pear",
+      "color": "Green",
+      "vitamin": "Vitamin K"
+    },
+    {
+      "id": 18,
+      "name": "Plum",
+      "color": "Purple",
+      "vitamin": "Vitamin C"
+    },
+    {
+      "id": 19,
+      "name": "Avocado",
+      "color": "Green",
+      "vitamin": "Vitamin E"
+    },
+    {
+      "id": 20,
+      "name": "Fig",
+      "color": "Purple",
+      "vitamin": "Vitamin B6"
+    }
   ],
   "users": [
     {
