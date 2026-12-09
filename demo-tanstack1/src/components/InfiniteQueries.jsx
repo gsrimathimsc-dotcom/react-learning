@@ -25,8 +25,6 @@ export const InfiniteQueries = () => {
     queryFn: fetchItems,
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) => {
-      // If the last page came back with fewer items than PAGE_SIZE,
-      // there are no more pages
       return lastPage.length < PAGE_SIZE ? undefined : allPages.length + 1;
     },
   });
