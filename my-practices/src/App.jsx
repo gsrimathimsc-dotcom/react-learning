@@ -1,29 +1,31 @@
 import "./App.css";
-import { LearnComponents } from "./Components/LearnComponents";
+import { RegForm } from "./Components/RegForm";
+{/*import { LearnComponents } from "./Components/LearnComponents";
 import { Header } from "./Components/Header";
 import { Student } from "./Components/Student";
 import { ChildComponents } from "./Components/ChildComponents";
 import { ArraySample } from "./Components/ArraySample";
 import { OneofSample } from "./Components/OneofSample";
 import MultiTypeComponent from "./Components/MultiTypeComponent";
-import { FunctionSample } from "./Components/FunctionSample";
+import { FunctionSample } from "./Components/FunctionSample";*/}
 
 function App() {
-  const handleClick = () => {
+  {/*const handleClick = () => {
     alert("button Clicked");
   };
 
-  const items = [
+{/*  const items = [
     { id: 1, name: "Item 1" },
     { id: 2, name: "Item 2" },
     { id: 3, name: "Item 3" },
     { id: 4, name: "Item 4" },
-  ];
+  ];*/}
 
   return (
     <>
-      <div>SRIMATHI</div>
-      <LearnComponents />
+      <RegForm />
+
+      {/*<LearnComponents />
       <Header />
 
       <Student name="Lakshana" age={30} isMarried={true} />
@@ -45,7 +47,8 @@ function App() {
       <MultiTypeComponent value={true} />
 
       <div>Parent Component</div>
-      <FunctionSample handleClick={handleClick} />
+      <FunctionSample handleClick={handleClick} />*/}
+      
     </>
   );
 }
